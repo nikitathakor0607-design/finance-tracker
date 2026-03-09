@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Plus, TrendingUp, TrendingDown, ArrowRight, Activity, Clock } from 'lucide-react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { AreaChart, Area, XAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import useFinance from '../hooks/useFinance';
 import useAuth from '../hooks/useAuth';
 import StatCard from '../components/StatCard';

@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Globe, Shield, ChevronRight, Moon, Sun, Database, Trash2, CreditCard } from 'lucide-react';
+import { Globe, Shield, ChevronRight, Moon, Sun, Database, Trash2 } from 'lucide-react';
 import { ThemeContext } from '../context/ThemeContext';
 import { Link } from 'react-router-dom';
 import '../styles/settings.css';
