@@ -1,0 +1,73 @@
+.stat-card {
+    position: relative;
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 25px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(212, 175, 55, 0.4);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.1);
+}
+
+.stat-card-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.stat-amount {
+    color: var(--text-main);
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+    margin-bottom: 12px;
+}
+
+.stat-icon-wrapper {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-badge {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.1);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.badge-text {
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.stat-border-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--gold-gradient);
+    transition: width 0.4s ease;
+}
+
+.stat-card:hover .stat-border-bottom {
+    width: 100%;
+}

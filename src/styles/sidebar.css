@@ -1,0 +1,196 @@
+/* =========================================
+   1. SIDEBAR CONTAINER
+   ========================================= */
+.sidebar-container {
+    width: 260px;
+    height: 100vh;
+    background: var(--card-bg);
+    /* Theme-aware background */
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 1.5rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+}
+
+/* =========================================
+   2. LOGO SECTION
+   ========================================= */
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 3.5rem;
+    padding-left: 0.5rem;
+}
+
+.logo-text {
+    font-family: var(--font-display);
+    /* Playfair Display */
+    color: var(--text-main);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.logo-text span {
+    color: var(--gold);
+    filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.3));
+}
+
+/* =========================================
+   3. MENU ITEMS
+   ========================================= */
+.sidebar-menu {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--text-muted);
+    border-radius: 14px;
+    transition: all 0.3s ease;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    border: 1px solid transparent;
+}
+
+.menu-item:hover {
+    background: rgba(212, 175, 55, 0.08);
+    color: var(--gold);
+    transform: translateX(5px);
+}
+
+.menu-item.active {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.12), transparent);
+    color: var(--gold);
+    border-left: 4px solid var(--gold);
+    font-weight: 600;
+}
+
+.item-icon {
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover .item-icon {
+    transform: scale(1.15);
+}
+
+/* =========================================
+   4. FOOTER & THEME TOGGLE
+   ========================================= */
+.sidebar-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* New Theme Toggle Button inside Sidebar */
+.theme-toggle-sidebar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 12px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.theme-toggle-sidebar:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.user-brief {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 5px;
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.user-avatar-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    overflow: hidden;
+    background: var(--gold-gradient);
+}
+
+.user-avatar-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Logout Button Luxury Style */
+.logout-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: 1px solid rgba(251, 113, 133, 0.2);
+    color: #fb7185;
+    /* Soft Rose/Red */
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.logout-btn:hover {
+    background: #fb7185;
+    color: white;
+    box-shadow: 0 4px 15px rgba(251, 113, 133, 0.3);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .sidebar-container {
+        width: 80px;
+        padding: 2rem 0.5rem;
+        align-items: center;
+    }
+
+    .logo-text,
+    .item-name,
+    .theme-toggle-sidebar span,
+    .user-brief p,
+    .logout-btn span {
+        display: none;
+    }
+
+    .menu-item {
+        justify-content: center;
+        padding: 15px;
+    }
+}

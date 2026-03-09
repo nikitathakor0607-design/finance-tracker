@@ -1,0 +1,66 @@
+/* Layout Container */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    /* Uses variables from index.css for global theme support */
+    background-color: var(--bg-main); 
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow: hidden;
+}
+
+/* Fixed Sidebar with Theme Support */
+.sidebar-wrapper {
+    width: 280px; 
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-right: 1px solid var(--border-color);
+    background-color: var(--bg-sidebar); /* Dark in dark mode, White in light mode */
+    z-index: 100;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Main Content Area */
+.main-content {
+    flex: 1;
+    margin-left: 280px; 
+    height: 100vh;
+    overflow-y: auto; 
+    background-color: var(--bg-main);
+    /* Subtle luxury glow that adapts to theme */
+    background-image: radial-gradient(circle at top right, rgba(212, 175, 55, 0.08), transparent);
+    transition: background-color 0.3s ease;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+/* --- LUXURY SCROLLBAR (Adapts to Theme) --- */
+.main-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.main-content::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+
+.main-content::-webkit-scrollbar-thumb {
+    background: var(--gold); /* Keeps the gold accent in both themes */
+    border-radius: 10px;
+}
+
+/* Responsive adjustment for mobile */
+@media (max-width: 768px) {
+    .sidebar-wrapper {
+        width: 0;
+        display: none; /* Hide sidebar on mobile or use a burger menu */
+    }
+    .main-content {
+        margin-left: 0;
+    }
+}

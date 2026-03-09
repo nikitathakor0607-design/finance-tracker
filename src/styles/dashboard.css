@@ -1,0 +1,269 @@
+/* =========================================
+   1. DASHBOARD LAYOUT & HEADER
+   ========================================= */
+.dashboard-wrapper {
+    padding: 10px 0;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.welcome-text h1 {
+    font-size: 2.2rem;
+    font-family: var(--font-display);
+    color: var(--text-main);
+    margin-bottom: 5px;
+}
+
+.text-muted {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Luxury "New Entry" Button */
+.pro-btn {
+    background: var(--gold-gradient);
+    color: #000;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.pro-btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+
+/* =========================================
+   2. STATS GRID (Top Cards)
+   ========================================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* =========================================
+   3. PRO ANALYTICS (Charts & Score)
+   ========================================= */
+.pro-analytics-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.chart-container {
+    padding: 30px;
+    border-radius: 28px;
+    min-height: 400px;
+}
+
+.chart-wrapper {
+    margin-top: 30px;
+    margin-left: -20px;
+}
+
+.badge-gold {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--gold);
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* Efficiency Score Circular UI */
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    border-radius: 28px;
+    text-align: center;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 8px solid rgba(212, 175, 55, 0.05);
+    border-top: 8px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px 0;
+    position: relative;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+}
+
+.score-value {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    font-family: var(--font-display);
+}
+
+/* =========================================
+   4. RECENT TRANSACTIONS (New Added Section)
+   ========================================= */
+.transactions-section {
+    padding: 30px;
+    border-radius: 28px;
+    margin-top: 10px;
+}
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.box-header h3 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-main);
+}
+
+.view-all {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--gold);
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s;
+}
+
+.view-all:hover {
+    background: rgba(212, 175, 55, 0.1);
+    border-color: var(--gold);
+}
+
+/* Individual Item Styling */
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pro-hover:hover {
+    transform: translateX(10px);
+    background: rgba(212, 175, 55, 0.05);
+    border-color: rgba(212, 175, 55, 0.2);
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-circle.income {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+}
+
+.icon-circle.expense {
+    background: rgba(244, 63, 94, 0.12);
+    color: #f43f5e;
+}
+
+.item-title {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+}
+
+.item-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.item-amount {
+    font-weight: 800;
+    font-size: 1.1rem;
+    font-family: var(--font-sans);
+}
+
+.item-amount.income {
+    color: #10b981;
+}
+
+.item-amount.expense {
+    color: #f43f5e;
+}
+
+/* =========================================
+   5. RESPONSIVE QUERIES
+   ========================================= */
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pro-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-text h1 {
+        font-size: 1.8rem;
+    }
+
+    .legal-card {
+        padding: 30px 20px;
+    }
+}

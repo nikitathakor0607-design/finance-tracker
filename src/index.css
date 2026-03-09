@@ -1,13 +1,78 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 1. Global Base Variables (Always the same) */
+:root {
+  --gold: #D4AF37;
+  --gold-light: #fcf6ba;
+  --gold-gradient: linear-gradient(45deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+  --font-display: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* 2. 🌙 Dark Theme Variables (Luxury Black & Gold) */
+body.dark-theme {
+  --bg-main: #050505;
+  --bg-sidebar: #0a0a0a;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --text-main: #ffffff;
+  --text-muted: #888888;
+  --border-color: rgba(212, 175, 55, 0.15);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. ☀️ Light Theme Variables (Executive White & Gold) */
+body.light-theme {
+  --bg-main: #f4f7f6;
+  --bg-sidebar: #ffffff;
+  --card-bg: #ffffff;
+  --text-main: #1a1a1a;
+  --text-muted: #666666;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* 4. Global Styles Integration */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Luxury Glassmorphism Utility */
+.glass-morphism {
+  background: var(--card-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.text-gold {
+  color: var(--gold);
+}
+
+.gold-gradient {
+  background: var(--gold-gradient);
+  color: #000;
+}
+
+/* Typography Classes */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Animation for smooth page entry */
+.fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }

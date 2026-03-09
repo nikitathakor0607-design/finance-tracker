@@ -1,0 +1,138 @@
+/* Container & Alignment */
+.legal-wrapper {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Document Card Styling */
+.legal-card {
+    max-width: 850px;
+    width: 100%;
+    padding: 50px;
+    border-radius: 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    position: relative;
+}
+
+/* Header Section */
+.legal-header {
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 25px;
+}
+
+.legal-header h1 {
+    font-size: 2.2rem;
+    font-family: var(--font-display);
+    margin-bottom: 10px;
+}
+
+/* Interactive Back Button */
+.back-circle-btn {
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid var(--border-color);
+    color: var(--gold);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.back-circle-btn:hover {
+    background: var(--gold-gradient);
+    color: #000;
+    transform: scale(1.1) rotate(-10deg);
+    border-color: transparent;
+}
+
+.last-updated {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Content Sections */
+.legal-content section {
+    margin-bottom: 35px;
+    transition: transform 0.3s ease;
+}
+
+.legal-content section:hover {
+    transform: translateX(5px);
+}
+
+.legal-content h3 {
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    font-family: var(--font-display);
+}
+
+.legal-content p {
+    line-height: 1.8;
+    color: var(--text-main);
+    opacity: 0.85;
+    font-size: 1.05rem;
+}
+
+/* Footer Section */
+.legal-footer {
+    margin-top: 50px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    padding-top: 25px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Premium Gold Button */
+.gold-btn-filled {
+    background: var(--gold-gradient);
+    color: #000;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 14px;
+    font-weight: 750;
+    font-size: 1rem;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.gold-btn-filled:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+    filter: brightness(1.1);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .legal-card {
+        padding: 30px 20px;
+    }
+    .legal-header h1 {
+        font-size: 1.8rem;
+    }
+}
